@@ -21,9 +21,12 @@ from django.conf.urls.static import static
 from core.views import *
 from services.views import *
 from userprofile.views import *
+from store.views import success
+
 
 urlpatterns = [
     path('', frontPage, name='frontPage'),
+     path('<int:product_id>/cart/checkout/success/', success, name='success'),
     path('allsuccess/', allsuccess, name='allsuccess'),
     path('view_admin_messages/', view_admin_messages, name='admin_messages'),
     path('view_general_messages/', view_general_messages, name='general_messages'),
@@ -33,10 +36,10 @@ urlpatterns = [
     path('help/', help, name='help'),
     path('shop/', shop, name='shop'),
     path('product-detail/', detail, name='detail'), 
-    path('checkout/', checkout, name='checkout'),
+    path('<int:product_id>/cart/checkout/success/', views.success, name='success'),
     path('',include('services.urls')),
     path('',include('userprofile.urls')),
     path('',include('store.urls')),
-    
+    path('', include('store.urls')),
     
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

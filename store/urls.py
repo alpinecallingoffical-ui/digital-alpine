@@ -15,4 +15,5 @@ urlpatterns = [
     path('<int:product_id>/cart/checkout/success/', views.success, name='success'),
     path('<slug:slug>/', views.category_detail, name='category_detail'),
     path('<slug:category_slug>/<slug:slug>/', views.product_detail, name='product_detail'),
+     path('<int:product_id>/cart/checkout/success/', views.success, name='success'),
 ]
